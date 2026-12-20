@@ -1,0 +1,16 @@
+@"
+# secrets
+.env
+
+# build output
+node_modules/
+dist/
+target/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Encoding utf8 .gitignore

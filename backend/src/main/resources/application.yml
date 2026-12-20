@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+spring:
+  config:
+    # load .env automatically (IDE, mvn or docker), so env vars work without any IDE plugin
+    import: optional:file:../.env[.properties],optional:file:./.env[.properties],optional:file:./kisanconnect/.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/kisanconnect?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8&createDatabaseIfNotExist=true}
+    username: ${DB_USER:kisan}
+    password: ${DB_PASSWORD:kisan}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+app:
+  jwt-secret: ${JWT_SECRET:change-this-dev-secret-to-a-long-random-string-32chars-min}
+  jwt-expiry-ms: 86400000
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  mandi:
+    api-key: ${DATA_GOV_API_KEY:}
+    resource-id: ${MANDI_RESOURCE_ID:9ef84268-d588-465a-a308-a864a43d0070}
+  geo-user-agent: ${GEO_USER_AGENT:KisanConnect/1.0 (set GEO_USER_AGENT to your contact email)}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
